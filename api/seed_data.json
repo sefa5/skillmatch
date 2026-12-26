@@ -1,0 +1,1081 @@
+{
+ "employees": [
+  {
+   "baseHours": 20,
+   "certs": [
+    "AWS Solutions Architect"
+   ],
+   "contractEnd": "2028-12-31",
+   "goals": "Lead a data platform project",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "German"
+    },
+    {
+     "l": "C1",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Elif Şahin",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "SQL"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Cloud (AWS)"
+    }
+   ],
+   "title": "Backend developer",
+   "updated": "2026-09-15",
+   "id": "e01"
+  },
+  {
+   "baseHours": 25,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Learn cloud",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Mert Yıldız",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Java"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "SQL"
+    }
+   ],
+   "title": "Backend developer",
+   "updated": "2026-09-15",
+   "id": "e02"
+  },
+  {
+   "baseHours": 20,
+   "certs": [
+    "AWS Solutions Architect"
+   ],
+   "contractEnd": "2028-12-31",
+   "goals": "Work with German partners",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    },
+    {
+     "l": "B1",
+     "n": "German"
+    }
+   ],
+   "leave": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-22"
+    }
+   ],
+   "name": "Zeynep Arslan",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Data engineering"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "SQL"
+    }
+   ],
+   "title": "Data engineer",
+   "updated": "2026-09-15",
+   "id": "e03"
+  },
+  {
+   "baseHours": 15,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Become a senior data engineer",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    },
+    {
+     "l": "B2",
+     "n": "German"
+    }
+   ],
+   "leave": [],
+   "name": "Can Öztürk",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "Data engineering"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "SQL"
+    },
+    {
+     "c": false,
+     "l": 2,
+     "n": "Python"
+    }
+   ],
+   "title": "Data engineer",
+   "updated": "2026-09-15",
+   "id": "e04"
+  },
+  {
+   "baseHours": 20,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Ayşe Koç",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "React"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "UI design"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Testing"
+    }
+   ],
+   "title": "Frontend developer",
+   "updated": "2026-09-15",
+   "id": "e05"
+  },
+  {
+   "baseHours": 10,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Grow in React",
+   "langs": [
+    {
+     "l": "B1",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Burcu Aksoy",
+   "remindedAt": "2026-11-29",
+   "seniority": "Junior",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "React"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "UI design"
+    }
+   ],
+   "title": "Frontend developer",
+   "updated": "2026-03-02",
+   "id": "e06"
+  },
+  {
+   "baseHours": 25,
+   "certs": [
+    "ISTQB Foundation"
+   ],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Kerem Polat",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Testing"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "SQL"
+    }
+   ],
+   "title": "QA engineer",
+   "updated": "2026-09-15",
+   "id": "e07"
+  },
+  {
+   "baseHours": 20,
+   "certs": [],
+   "contractEnd": "2027-02-28",
+   "goals": "",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    },
+    {
+     "l": "B2",
+     "n": "German"
+    }
+   ],
+   "leave": [],
+   "name": "Seda Çelik",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Business analysis"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "SQL"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Project management"
+    }
+   ],
+   "title": "Business analyst",
+   "updated": "2026-09-15",
+   "id": "e08"
+  },
+  {
+   "baseHours": 38,
+   "certs": [
+    "AWS Solutions Architect"
+   ],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Onur Kılıç",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "DevOps"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "Cloud (AWS)"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Python"
+    }
+   ],
+   "title": "DevOps engineer",
+   "updated": "2026-09-15",
+   "id": "e09"
+  },
+  {
+   "baseHours": 20,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Use ML in customer projects",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    },
+    {
+     "l": "B1",
+     "n": "French"
+    }
+   ],
+   "leave": [],
+   "name": "Gizem Er",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Machine learning"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "SQL"
+    }
+   ],
+   "title": "ML engineer",
+   "updated": "2026-09-15",
+   "id": "e10"
+  },
+  {
+   "baseHours": 30,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    },
+    {
+     "l": "B1",
+     "n": "Russian"
+    }
+   ],
+   "leave": [],
+   "name": "Hakan Tekin",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Java"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "SQL"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Testing"
+    }
+   ],
+   "title": "Java developer",
+   "updated": "2026-09-15",
+   "id": "e11"
+  },
+  {
+   "baseHours": 10,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Move into data engineering",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Derya Uçar",
+   "remindedAt": "2026-11-29",
+   "seniority": "Junior",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "SQL"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "Business analysis"
+    }
+   ],
+   "title": "Data analyst",
+   "updated": "2026-04-10",
+   "id": "e12"
+  },
+  {
+   "baseHours": 20,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "German"
+    },
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-01-10"
+    }
+   ],
+   "name": "Tolga Kara",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Java"
+    },
+    {
+     "c": false,
+     "l": 1,
+     "n": "DevOps"
+    }
+   ],
+   "title": "Backend developer",
+   "updated": "2026-09-15",
+   "id": "e13"
+  },
+  {
+   "baseHours": 25,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    },
+    {
+     "l": "B1",
+     "n": "Spanish"
+    }
+   ],
+   "leave": [],
+   "name": "Nazlı Güneş",
+   "seniority": "Mid",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Project management"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Business analysis"
+    }
+   ],
+   "title": "Project coordinator",
+   "updated": "2026-09-15",
+   "id": "e14"
+  },
+  {
+   "baseHours": 15,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Get the AWS certificate",
+   "langs": [
+    {
+     "l": "B1",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Emre Aslan",
+   "remindedAt": "2026-11-29",
+   "seniority": "Junior",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "Cloud (AWS)"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "DevOps"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "Python"
+    }
+   ],
+   "title": "Cloud engineer",
+   "updated": "2026-05-01",
+   "id": "e15"
+  },
+  {
+   "baseHours": 20,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "C1",
+     "n": "English"
+    },
+    {
+     "l": "B2",
+     "n": "French"
+    }
+   ],
+   "leave": [],
+   "name": "Pınar Doğan",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "UI design"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "React"
+    }
+   ],
+   "title": "UI designer",
+   "updated": "2026-09-15",
+   "id": "e16"
+  },
+  {
+   "baseHours": 25,
+   "certs": [],
+   "contractEnd": "2027-03-31",
+   "goals": "",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    }
+   ],
+   "leave": [],
+   "name": "Serkan Bulut",
+   "seniority": "Senior",
+   "skills": [
+    {
+     "c": true,
+     "l": 3,
+     "n": "Data engineering"
+    },
+    {
+     "c": true,
+     "l": 3,
+     "n": "SQL"
+    },
+    {
+     "c": true,
+     "l": 2,
+     "n": "Cloud (AWS)"
+    }
+   ],
+   "title": "Data engineer",
+   "updated": "2026-09-15",
+   "id": "e17"
+  },
+  {
+   "baseHours": 10,
+   "certs": [],
+   "contractEnd": "2028-12-31",
+   "goals": "Work in a customer project",
+   "langs": [
+    {
+     "l": "B2",
+     "n": "English"
+    },
+    {
+     "l": "A2",
+     "n": "German"
+    }
+   ],
+   "leave": [],
+   "name": "İrem Şen",
+   "seniority": "Junior",
+   "skills": [
+    {
+     "c": true,
+     "l": 2,
+     "n": "Python"
+    },
+    {
+     "c": true,
+     "l": 1,
+     "n": "SQL"
+    }
+   ],
+   "title": "Backend developer",
+   "updated": "2026-09-15",
+   "id": "e18"
+  }
+ ],
+ "users": [
+  {
+   "name": "Okan Avcı",
+   "order": 7,
+   "pwHash": "2e3cd9985d7a58a021789a05da89f88e65b67e0d7c851d860418d686500b3e7b",
+   "role": "admin",
+   "username": "okan.avci",
+   "id": "u-admin"
+  },
+  {
+   "empId": "e01",
+   "name": "Elif Şahin",
+   "order": 3,
+   "pwHash": "b62f466c89e811de66a2df6003a9d9d190ca426ac8b0f2d088667a1388efd3ac",
+   "role": "employee",
+   "username": "elif.sahin",
+   "id": "u-emp"
+  },
+  {
+   "empId": "e12",
+   "name": "Derya Uçar",
+   "order": 4,
+   "pwHash": "08c453193faa27b8840aede6a37d5520a27a2924425c9b115335118a56e9a0ec",
+   "role": "employee",
+   "username": "derya.ucar",
+   "id": "u-emp2"
+  },
+  {
+   "name": "Selin Yılmaz",
+   "order": 6,
+   "pwHash": "4c772dcb78b7994b63558fa2dfb04c38c46a3220a194bfaae3eb18f7b745ba91",
+   "role": "head",
+   "username": "selin.yilmaz",
+   "id": "u-head"
+  },
+  {
+   "name": "Burak Demir",
+   "order": 5,
+   "pwHash": "742f0faab08e0e9ed7212c9f51cd074377b89d258ab73b8f0b070c344038875f",
+   "role": "hr",
+   "username": "burak.demir",
+   "id": "u-hr"
+  },
+  {
+   "name": "Deniz Kaya",
+   "order": 1,
+   "pwHash": "4d64dd4072c5755fe8e971d260705c428001811581f19f9f070a4c4c4972099d",
+   "role": "manager",
+   "username": "deniz.kaya",
+   "id": "u-pm1"
+  },
+  {
+   "name": "Ali Erdem",
+   "order": 2,
+   "pwHash": "56301883920b3caf608912ed6c298f45e70f22299df3a560780010bb48305df1",
+   "role": "manager",
+   "username": "ali.erdem",
+   "id": "u-pm2"
+  }
+ ],
+ "projects": [
+  {
+   "created": "2026-11-30T00:46:27.351Z",
+   "description": "A 3-month project with a German partner. The partner team speaks German.",
+   "end": "2027-04-30",
+   "hours": 15,
+   "managerId": "u-pm1",
+   "mode": "Hybrid",
+   "name": "Berlin Logistics Platform",
+   "partner": "Kranich Logistik GmbH",
+   "priority": "Customer",
+   "roles": [
+    {
+     "cert": "",
+     "lang": null,
+     "skills": [
+      {
+       "l": 3,
+       "n": "Python"
+      }
+     ],
+     "title": "Senior Python developer"
+    },
+    {
+     "cert": "",
+     "lang": null,
+     "skills": [
+      {
+       "l": 2,
+       "n": "Testing"
+      }
+     ],
+     "title": "Tester"
+    },
+    {
+     "cert": "",
+     "lang": {
+      "l": "B2",
+      "n": "German"
+     },
+     "skills": [
+      {
+       "l": 2,
+       "n": "Data engineering"
+      }
+     ],
+     "title": "Data engineer with German"
+    }
+   ],
+   "start": "2027-02-01",
+   "status": "approved",
+   "id": "37h8a1x5pl5dnypvyw4l"
+  },
+  {
+   "created": "2026-09-22T09:30:00Z",
+   "description": "Move customer data from the old ERP to the new one. The partner team speaks German.",
+   "end": "2027-03-31",
+   "hours": 15,
+   "managerId": "u-pm2",
+   "mode": "Hybrid",
+   "name": "ERP Data Migration",
+   "partner": "Nordtech GmbH",
+   "priority": "Customer",
+   "roles": [
+    {
+     "cert": "",
+     "lang": {
+      "l": "B1",
+      "n": "German"
+     },
+     "skills": [
+      {
+       "l": 3,
+       "n": "Data engineering"
+      },
+      {
+       "l": 2,
+       "n": "SQL"
+      }
+     ],
+     "title": "Data engineer"
+    },
+    {
+     "cert": "",
+     "lang": null,
+     "skills": [
+      {
+       "l": 2,
+       "n": "Python"
+      }
+     ],
+     "title": "Backend developer"
+    }
+   ],
+   "start": "2026-10-01",
+   "status": "approved",
+   "id": "p-erp"
+  },
+  {
+   "created": "2026-10-16T09:40:00Z",
+   "description": "A small web portal for leave requests.",
+   "end": "2027-02-28",
+   "hours": 10,
+   "managerId": "u-pm1",
+   "mode": "Office",
+   "name": "Internal HR Portal",
+   "partner": "",
+   "priority": "Internal",
+   "roles": [
+    {
+     "cert": "",
+     "lang": null,
+     "skills": [
+      {
+       "l": 2,
+       "n": "React"
+      }
+     ],
+     "title": "Frontend developer"
+    }
+   ],
+   "start": "2026-11-01",
+   "status": "approved",
+   "id": "p-hr"
+  }
+ ],
+ "assignments": [
+  {
+   "at": "2026-11-30T00:49:50.537Z",
+   "by": "u-pm1",
+   "eid": "e04",
+   "hours": 15,
+   "pid": "37h8a1x5pl5dnypvyw4l",
+   "rank": 0,
+   "reason": "",
+   "ri": 2,
+   "status": "approved",
+   "id": "3ftmguxxe910owjkn998"
+  },
+  {
+   "at": "2026-09-22T09:52:00Z",
+   "by": "u-pm2",
+   "eid": "e03",
+   "hours": 15,
+   "pid": "p-erp",
+   "rank": 0,
+   "reason": "",
+   "ri": 0,
+   "status": "approved",
+   "id": "a1"
+  },
+  {
+   "at": "2026-09-22T09:52:00Z",
+   "by": "u-pm2",
+   "eid": "e02",
+   "hours": 15,
+   "pid": "p-erp",
+   "rank": 0,
+   "reason": "",
+   "ri": 1,
+   "status": "approved",
+   "id": "a2"
+  },
+  {
+   "at": "2026-10-16T10:00:00Z",
+   "by": "u-pm1",
+   "eid": "e06",
+   "hours": 10,
+   "pid": "p-hr",
+   "rank": 1,
+   "reason": "A junior can learn here; the project is internal and not urgent.",
+   "ri": 0,
+   "status": "approved",
+   "id": "a3"
+  },
+  {
+   "at": "2026-11-30T00:49:27.524Z",
+   "by": "u-pm1",
+   "eid": "e05",
+   "hours": 15,
+   "pid": "37h8a1x5pl5dnypvyw4l",
+   "rank": 1,
+   "reason": "Better fit for this customer project",
+   "ri": 1,
+   "status": "approved",
+   "id": "acnnkk7xfpygfkoi9cwn"
+  },
+  {
+   "at": "2026-11-30T00:48:00.586Z",
+   "by": "u-pm1",
+   "eid": "e01",
+   "hours": 15,
+   "pid": "37h8a1x5pl5dnypvyw4l",
+   "rank": 0,
+   "reason": "",
+   "ri": 0,
+   "status": "approved",
+   "id": "mqj1afor9qdjur22kzvh"
+  }
+ ],
+ "suggestions": [
+  {
+   "at": "2026-11-30T00:47:01.069Z",
+   "backupWhy": "",
+   "by": "u-pm1",
+   "request": "{\n  \"project\": {\n    \"name\": \"Berlin Logistics Platform\",\n    \"partner\": \"Kranich Logistik GmbH\",\n    \"dates\": \"2027-02-01 to 2027-04-30\",\n    \"hoursPerWeek\": 15,\n    \"priority\": \"Customer\",\n    \"workMode\": \"Hybrid\",\n    \"description\": \"A 3-month project with a German partner. The partner team speaks German.\"\n  },\n  \"roles\": [\n    {\n      \"role\": 0,\n      \"title\": \"Senior Python developer\",\n      \"requiredSkills\": [\n        \"Python (at least Advanced)\"\n      ],\n      \"language\": \"none\",\n      \"certificate\": \"none\",\n      \"allowedCandidates\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\",\n        \"P5\",\n        \"P6\",\n        \"P7\",\n        \"P8\",\n        \"P9\",\n        \"P10\",\n        \"P11\",\n        \"P12\"\n      ]\n    },\n    {\n      \"role\": 1,\n      \"title\": \"Tester\",\n      \"requiredSkills\": [\n        \"Testing (at least Intermediate)\"\n      ],\n      \"language\": \"none\",\n      \"certificate\": \"none\",\n      \"allowedCandidates\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\",\n        \"P5\",\n        \"P6\",\n        \"P7\",\n        \"P8\",\n        \"P9\",\n        \"P10\",\n        \"P11\",\n        \"P12\"\n      ]\n    },\n    {\n      \"role\": 2,\n      \"title\": \"Data engineer with German\",\n      \"requiredSkills\": [\n        \"Data engineering (at least Intermediate)\"\n      ],\n      \"language\": \"German B2 or higher\",\n      \"certificate\": \"none\",\n      \"allowedCandidates\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\",\n        \"P5\",\n        \"P6\",\n        \"P7\",\n        \"P8\",\n        \"P9\",\n        \"P10\",\n        \"P11\",\n        \"P12\"\n      ]\n    }\n  ],\n  \"candidates\": [\n    {\n      \"id\": \"P1\",\n      \"jobTitle\": \"Backend developer\",\n      \"seniority\": \"Senior\",\n      \"skills\": [\n        \"Python (Advanced)\",\n        \"SQL (Advanced)\",\n        \"Cloud (AWS) (Intermediate)\"\n      ],\n      \"languages\": [\n        \"German B2\",\n        \"English C1\"\n      ],\n      \"certificates\": [\n        \"AWS Solutions Architect\"\n      ],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Lead a data platform project\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P2\",\n      \"jobTitle\": \"Data engineer\",\n      \"seniority\": \"Mid\",\n      \"skills\": [\n        \"Data engineering (Intermediate)\",\n        \"SQL (Advanced)\",\n        \"Python (Intermediate, not confirmed)\"\n      ],\n      \"languages\": [\n        \"English B2\",\n        \"German B2\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 15,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Become a senior data engineer\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P3\",\n      \"jobTitle\": \"Frontend developer\",\n      \"seniority\": \"Senior\",\n      \"skills\": [\n        \"React (Advanced)\",\n        \"UI design (Intermediate)\",\n        \"Testing (Intermediate)\"\n      ],\n      \"languages\": [\n        \"English C1\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P4\",\n      \"jobTitle\": \"Frontend developer\",\n      \"seniority\": \"Junior\",\n      \"skills\": [\n        \"React (Intermediate)\",\n        \"UI design (Beginner)\"\n      ],\n      \"languages\": [\n        \"English B1\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 1,\n      \"careerGoal\": \"Grow in React\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P5\",\n      \"jobTitle\": \"QA engineer\",\n      \"seniority\": \"Mid\",\n      \"skills\": [\n        \"Testing (Advanced)\",\n        \"Python (Beginner)\",\n        \"SQL (Beginner)\"\n      ],\n      \"languages\": [\n        \"English B2\"\n      ],\n      \"certificates\": [\n        \"ISTQB Foundation\"\n      ],\n      \"hoursPerWeekNow\": 25,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P6\",\n      \"jobTitle\": \"ML engineer\",\n      \"seniority\": \"Mid\",\n      \"skills\": [\n        \"Machine learning (Advanced)\",\n        \"Python (Advanced)\",\n        \"SQL (Intermediate)\"\n      ],\n      \"languages\": [\n        \"English C1\",\n        \"French B1\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Use ML in customer projects\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P7\",\n      \"jobTitle\": \"Data analyst\",\n      \"seniority\": \"Junior\",\n      \"skills\": [\n        \"SQL (Intermediate)\",\n        \"Python (Beginner)\",\n        \"Business analysis (Beginner)\"\n      ],\n      \"languages\": [\n        \"English B2\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 10,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Move into data engineering\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P8\",\n      \"jobTitle\": \"Backend developer\",\n      \"seniority\": \"Mid\",\n      \"skills\": [\n        \"Python (Intermediate)\",\n        \"Java (Intermediate)\",\n        \"DevOps (Beginner, not confirmed)\"\n      ],\n      \"languages\": [\n        \"German C1\",\n        \"English B2\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P9\",\n      \"jobTitle\": \"Project coordinator\",\n      \"seniority\": \"Mid\",\n      \"skills\": [\n        \"Project management (Advanced)\",\n        \"Business analysis (Intermediate)\"\n      ],\n      \"languages\": [\n        \"English C1\",\n        \"Spanish B1\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 25,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P10\",\n      \"jobTitle\": \"Cloud engineer\",\n      \"seniority\": \"Junior\",\n      \"skills\": [\n        \"Cloud (AWS) (Intermediate)\",\n        \"DevOps (Intermediate)\",\n        \"Python (Beginner)\"\n      ],\n      \"languages\": [\n        \"English B1\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 15,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Get the AWS certificate\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P11\",\n      \"jobTitle\": \"UI designer\",\n      \"seniority\": \"Senior\",\n      \"skills\": [\n        \"UI design (Advanced)\",\n        \"React (Beginner)\"\n      ],\n      \"languages\": [\n        \"English C1\",\n        \"French B2\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 20,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"\",\n      \"volunteered\": false\n    },\n    {\n      \"id\": \"P12\",\n      \"jobTitle\": \"Backend developer\",\n      \"seniority\": \"Junior\",\n      \"skills\": [\n        \"Python (Intermediate)\",\n        \"SQL (Beginner)\"\n      ],\n      \"languages\": [\n        \"English B2\",\n        \"German A2\"\n      ],\n      \"certificates\": [],\n      \"hoursPerWeekNow\": 10,\n      \"projectsNow\": 0,\n      \"careerGoal\": \"Work in a customer project\",\n      \"volunteered\": false\n    }\n  ],\n  \"pastManagerFeedback\": [\n    \"A junior can learn here; the project is internal and not urgent.\"\n  ]\n}",
+   "roles": [
+    {
+     "picks": [
+      {
+       "eid": "e01",
+       "reason": "This person has Advanced Python, which meets the required level, and senior experience. An AWS certificate and a low current workload add to the fit.",
+       "score": 92,
+       "src": "ai"
+      },
+      {
+       "eid": "e10",
+       "reason": "This person has Advanced Python and Mid-level experience with SQL. This person has a low current workload but less seniority than the top choice.",
+       "score": 78,
+       "src": "ai"
+      },
+      {
+       "eid": "e04",
+       "reason": "Skill match: Python Intermediate.",
+       "score": 67,
+       "src": "backup"
+      }
+     ],
+     "ri": 0
+    },
+    {
+     "picks": [
+      {
+       "eid": "e07",
+       "reason": "This person has Advanced testing skills and an ISTQB Foundation certificate. Testing is the core of this person's current QA engineer job.",
+       "score": 90,
+       "src": "ai"
+      },
+      {
+       "eid": "e05",
+       "reason": "This person has Intermediate testing skills, which meet the minimum level, and senior frontend experience. This person already works 20 hours a week.",
+       "score": 68,
+       "src": "ai"
+      },
+      {
+       "eid": "e01",
+       "reason": "None of the required skills are in the profile.",
+       "score": 0,
+       "src": "backup"
+      }
+     ],
+     "ri": 1
+    },
+    {
+     "picks": [
+      {
+       "eid": "e04",
+       "reason": "This person has Intermediate data engineering skills and German B2, which meets the language need. The career goal of becoming a senior data engineer fits this role.",
+       "score": 88,
+       "src": "ai"
+      },
+      {
+       "eid": "e01",
+       "reason": "This person speaks German B2 and has strong SQL and Python skills, but no confirmed data engineering skill. Senior experience could help this person learn quickly.",
+       "score": 58,
+       "src": "ai"
+      },
+      {
+       "eid": "e13",
+       "reason": "This person speaks German C1 and has Intermediate Python skills, but no data engineering skill is listed.",
+       "score": 42,
+       "src": "ai"
+      }
+     ],
+     "ri": 2
+    }
+   ],
+   "source": "ai",
+   "id": "37h8a1x5pl5dnypvyw4l",
+   "removedCount": 6,
+   "people": 12
+  },
+  {
+   "at": "2026-09-22T09:41:00Z",
+   "backupWhy": "",
+   "by": "u-pm2",
+   "request": "",
+   "roles": [
+    {
+     "picks": [
+      {
+       "eid": "e03",
+       "reason": "Strong data engineering and SQL skills, and German B1 for the partner team.",
+       "score": 91,
+       "src": "ai"
+      }
+     ],
+     "ri": 0
+    },
+    {
+     "picks": [
+      {
+       "eid": "e02",
+       "reason": "Advanced Python and enough free hours.",
+       "score": 84,
+       "src": "ai"
+      }
+     ],
+     "ri": 1
+    }
+   ],
+   "source": "ai",
+   "id": "p-erp",
+   "removedCount": 0,
+   "people": 0
+  },
+  {
+   "at": "2026-10-16T09:45:00Z",
+   "backupWhy": "",
+   "by": "u-pm1",
+   "request": "",
+   "roles": [
+    {
+     "picks": [
+      {
+       "eid": "e05",
+       "reason": "Advanced React and testing skills; a senior who can work alone.",
+       "score": 88,
+       "src": "ai"
+      },
+      {
+       "eid": "e06",
+       "reason": "Good React level, few hours now, and the career goal fits the role.",
+       "score": 76,
+       "src": "ai"
+      }
+     ],
+     "ri": 0
+    }
+   ],
+   "source": "ai",
+   "id": "p-hr",
+   "removedCount": 0,
+   "people": 0
+  }
+ ]
+}

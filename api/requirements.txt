@@ -1,0 +1,6 @@
+fastapi==0.168.5
+uvicorn==0.54.0
+psycopg[binary]==3.3.11
+bcrypt==5.1.0
+pyjwt==2.15.0
+anthropic==2.25.0
