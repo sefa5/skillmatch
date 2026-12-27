@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api, getToken, setToken } from './api';
-import { ROLE_NAME, list } from './lib';
+import { ROLE_NAME, fmtT, list } from './lib';
 import { Alert, AppCtx, Av, Flash, Icon } from './ui';
 import * as V from './views';
 import * as W from './views2';
@@ -70,7 +70,8 @@ export default function App() {
   const allowed = items.map(x => x[0]).concat(EXTRA[me.role] || []);
   const denied = !allowed.includes(base);
   const c: Record<string, number> = {};
-  c.messages = (S.notes || []).length;
+  const unread = (S.notes || []).filter((n: any) => !n.read);
+  c.messages = unread.length;
   if (me.role === 'head') c.conflicts = list(S.conflicts).filter(x => x.status === 'open').length;
   if (me.role === 'manager') {
     c.conflicts = list(S.conflicts).filter(x => x.status === 'open' && (S.projects[x.pid]?.managerId === me.id || S.projects[x.otherPid]?.managerId === me.id)).length;
@@ -90,17 +91,19 @@ export default function App() {
             {its.map(([k, t, i]) => <a key={k} href={'#' + k} className={(r === k || (base === 'project' && k === (me.role === 'head' ? 'all-projects' : 'projects')) || (base === 'edit' && k === 'projects')) ? 'on' : ''}>
               <Icon n={i} /><span>{t}</span>{c[k] ? <span className="count">{c[k]}</span> : null}</a>)}
           </React.Fragment>)}
-          <div className="foot">SkillMatch v1.0 · test data only.<br />All people are fictional.</div>
+          <div className="foot">SkillMatch v1.1 · test data only.<br />All people are fictional.</div>
         </nav>
         <div>
           <header className="top">
             <div className="crumb">{ROLE_NAME[me.role]} / <b>{denied ? 'Access denied' : PAGE_TITLE[base] || ''}</b></div>
             <div className="right">
-              <span className="proto">v1.0 · test data</span>
-              <div className="me"><Av n={me.name} /><div className="t"><div className="n">{me.name}</div><div className="r">{ROLE_NAME[me.role]}</div></div></div>
+              <span className="proto">v1.1 · test data</span>
+              <Bell notes={S.notes || []} canOpen={allowed.includes('messages')} />
+              <div className="me"><Av n={me.name} e={me.empId ? S.employees[me.empId] : null} /><div className="t"><div className="n">{me.name}</div><div className="r">{ROLE_NAME[me.role]}</div></div></div>
               <button className="ghost small" onClick={logout}><Icon n="out" />Sign out</button>
             </div>
           </header>
+          <Popup notes={unread} canOpen={allowed.includes('messages')} />
           <main id="main">
             {denied ? <>
               <div className="ph"><div><h1>Access denied</h1><p>This page is not available for the role “{ROLE_NAME[me.role]}”. Each user sees only the pages and data of their own role (NFR-04).</p></div></div>
@@ -152,4 +155,40 @@ function Login({ onIn }: { onIn: () => void }) {
       </section>
     </div>
   );
+}
+
+/* FR-11 notifications: bell with the number of unread messages, and a pop-up for new ones. */
+function Bell({ notes, canOpen }: { notes: any[]; canOpen: boolean }) {
+  const { act } = React.useContext(AppCtx);
+  const [open, setOpen] = useState(false); const box = useRef<HTMLDivElement>(null);
+  const unread = notes.filter(n => !n.read).length;
+  useEffect(() => {
+    if (!open) return;
+    const close = (ev: MouseEvent) => { if (box.current && !box.current.contains(ev.target as Node)) setOpen(false); };
+    document.addEventListener('mousedown', close); return () => document.removeEventListener('mousedown', close);
+  }, [open]);
+  return <div className="bellbox" ref={box}>
+    <button type="button" className="ghost small bell" aria-haspopup="true" aria-expanded={open} aria-label={`Notifications, ${unread} unread`} onClick={() => setOpen(o => !o)}>
+      <Icon n="bell" />{unread ? <span className="badge">{unread}</span> : null}</button>
+    {open ? <div className="dropdown" role="dialog" aria-label="Notifications">
+      <div className="dh"><b>Notifications</b>{unread ? <button type="button" className="ghost small" onClick={() => act(() => api('/messages/read', { body: {} }))}>Mark all as read</button> : <span className="note">All read</span>}</div>
+      {notes.length ? notes.slice(0, 6).map(n => <div key={n.id} className={'ni' + (n.read ? '' : ' new')}><div className="note">{fmtT(n.at)}{n.read ? '' : ' · new'}</div>{n.text}</div>) : <p className="empty">No notifications.</p>}
+      {canOpen && notes.length ? <a className="dfoot" href="#messages" onClick={() => setOpen(false)}>All messages</a> : null}
+    </div> : null}
+  </div>;
+}
+function Popup({ notes, canOpen }: { notes: any[]; canOpen: boolean }) {
+  const { act } = React.useContext(AppCtx);
+  const [hidden, setHidden] = useState<number[]>([]);
+  const show = notes.filter(n => !hidden.includes(n.id));
+  if (!show.length) return null;
+  const first = show[0];
+  return <div className="toast" role="status" aria-live="polite">
+    <div className="th"><Icon n="bell" /><b>{show.length === 1 ? 'New notification' : `${show.length} new notifications`}</b>
+      <button type="button" className="ghost small x" aria-label="Close" onClick={() => setHidden(h => h.concat(show.map(n => n.id)))}><Icon n="x" /></button></div>
+    <p>{first.text}</p>{show.length > 1 ? <p className="note">and {show.length - 1} more</p> : null}
+    <div className="row" style={{ gap: 8, marginTop: 10 }}>
+      <button type="button" className="small fit" onClick={() => act(() => api('/messages/read', { body: {} }))}>Mark as read</button>
+      {canOpen ? <a className="btn ghost small fit" href="#messages">Open messages</a> : null}</div>
+  </div>;
 }

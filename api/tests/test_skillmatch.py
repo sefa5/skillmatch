@@ -255,3 +255,50 @@ def test_tc20_profile_and_confirm(client):
     assert client.post('/api/skills/confirm', headers=tok(client, 'deniz.kaya'), json={'eid': me['me']['empId'], 'skill': 'DevOps'}).status_code == 200
     e3 = client.get('/api/state', headers=em).json()['employees'][str(me['me']['empId'])]
     assert next(s for s in e3['skills'] if s['n'] == 'DevOps')['c'] is True
+
+
+def test_tc21_notification_read(client, proj):
+    """TC-21 / FR-11 (instructor's request): the selected employee gets an unread notification and can mark it as read"""
+    derya = tok(client, 'derya.ucar')
+    notes = client.get('/api/state', headers=derya).json()['notes']
+    new = [n for n in notes if n['text'].startswith('You are assigned to') and not n['read']]
+    assert new, 'the assignment message must be unread'
+    elif_before = [n['read'] for n in client.get('/api/state', headers=tok(client, 'elif.sahin')).json()['notes']]
+    assert client.post('/api/messages/read', headers=derya, json={}).json()['read'] >= 1
+    assert all(n['read'] for n in client.get('/api/state', headers=derya).json()['notes'])
+    assert [n['read'] for n in client.get('/api/state', headers=tok(client, 'elif.sahin')).json()['notes']] == elif_before  # only own messages
+
+
+PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+
+
+def test_tc22_profile_photo(client):
+    """TC-22 / BR-08, NFR-03, NFR-04 (instructor's request): who may set and see a photo; the photo never goes to the AI"""
+    em, pm, hr = tok(client, 'elif.sahin'), tok(client, 'deniz.kaya'), tok(client, 'burak.demir')
+    me = client.get('/api/state', headers=em).json()['me']['empId']
+    other = emp_id(client, pm, 'Mert Yıldız')
+    assert client.put(f'/api/employees/{me}/photo', headers=em, json={'data': PNG}).status_code == 200          # own photo
+    assert client.put(f'/api/employees/{other}/photo', headers=em, json={'data': PNG}).status_code == 403       # not another person's
+    assert client.put(f'/api/employees/{other}/photo', headers=pm, json={'data': PNG}).status_code == 403       # managers cannot
+    assert client.put(f'/api/employees/{other}/photo', headers=hr, json={'data': PNG}).status_code == 200       # HR can
+    assert client.put(f'/api/employees/{other}/photo', headers=hr, json={'data': 'data:text/plain;base64,aGk='}).status_code == 400
+    big = 'data:image/jpeg;base64,' + __import__('base64').b64encode(b'x' * 300_001).decode()
+    assert client.put(f'/api/employees/{other}/photo', headers=hr, json={'data': big}).status_code == 400
+    r = client.get(f'/api/employees/{me}/photo', headers=pm)
+    assert r.status_code == 200 and r.headers['content-type'] == 'image/png'
+    assert client.get(f'/api/employees/{other}/photo', headers=em).status_code == 404                          # BR-08
+    assert client.get('/api/state', headers=pm).json()['employees'][str(me)]['photo']
+    pid = client.post('/api/projects', headers=pm, json={**BERLIN, 'name': 'Photo test'}).json()['id']
+    orig = ai.ask_claude
+    ai.ask_claude = fake_answer
+    try:
+        client.post(f'/api/projects/{pid}/suggestions', headers=pm)
+    finally:
+        ai.ask_claude = orig
+    data = json.loads(fake_answer.last.split('DATA:\n')[1])
+    assert all('photo' not in c for c in data['candidates'])                                                 # NFR-03
+    assert 'base64' not in fake_answer.last and 'iVBOR' not in fake_answer.last
+    db = client.get('/api/database', headers=pm).json()['tables']['EmployeePhoto']['rows']
+    assert all(str(v).startswith('[image,') for row in db for v in row[2:3])                                     # bytes are not shown
+    assert client.delete(f'/api/employees/{me}/photo', headers=em).status_code == 200
+    assert client.get(f'/api/employees/{me}/photo', headers=pm).status_code == 404

@@ -1,10 +1,11 @@
-"""SkillMatch v1.0 – FastAPI back end. All business rules run here (ADR-01)."""
+"""SkillMatch v1.1 – FastAPI back end. All business rules run here (ADR-01)."""
 import os, secrets
 from datetime import datetime, timedelta, timezone, date
 from typing import Optional
 import bcrypt, jwt
 from fastapi import FastAPI, HTTPException, Depends, Header
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
+import base64, binascii
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import store, ai
@@ -82,11 +83,11 @@ def health():
 def state(u=Depends(current_user)):
     with store.connect() as c:
         S = store.load_state(c)
-        notes = c.execute('SELECT MessageID, Text, CreatedAt FROM Message WHERE UserID=%s ORDER BY CreatedAt DESC', (u['id'],)).fetchall()
+        notes = c.execute('SELECT MessageID, Text, IsRead, CreatedAt FROM Message WHERE UserID=%s ORDER BY CreatedAt DESC, MessageID DESC', (u['id'],)).fetchall()
         reqs = c.execute('SELECT r.*, u.FullName FROM AIRequest r JOIN "User" u USING (UserID) WHERE r.Text IS NOT NULL ORDER BY r.CreatedAt DESC').fetchall() if u['role'] == 'admin' else []
     log = store.decision_log(S, S['users'])
     S.pop('_runs', None)
-    S['notes'] = [{'id': n['messageid'], 'text': n['text'], 'at': store.iso(n['createdat'])} for n in notes]
+    S['notes'] = [{'id': n['messageid'], 'text': n['text'], 'read': n['isread'], 'at': store.iso(n['createdat'])} for n in notes]
     S['requests'] = [{'id': r['requestid'], 'pid': r['projectid'], 'by': r['fullname'], 'people': r['people'], 'text': r['text'], 'at': store.iso(r['createdat'])} for r in reqs]
     S['me'] = u
     role = u['role']
@@ -501,6 +502,72 @@ def hr_update(eid: int, b: EmployeeIn, u=Depends(need('hr'))):
     return {'kind': 'ok', 'message': f"Saved for {r['name']}."}
 
 
+# ---------------------------------------------------------------- notifications (FR-11): mark messages as read
+@app.post('/api/messages/read')
+def read_messages(u=Depends(current_user)):
+    with store.connect() as c:
+        n = c.execute('UPDATE Message SET IsRead=TRUE WHERE UserID=%s AND NOT IsRead', (u['id'],)).rowcount
+    return {'read': n}
+
+
+# ---------------------------------------------------------------- profile photo (optional; never sent to the AI)
+PHOTO_TYPES = ('image/jpeg', 'image/png', 'image/webp')
+PHOTO_MAX = 300_000
+
+
+class PhotoIn(BaseModel):
+    data: str          # data URL: data:image/jpeg;base64,...
+
+
+def photo_owner_ok(u, eid):
+    """The employee changes only the own photo; Human Resources can change any photo."""
+    if u['role'] == 'hr':
+        return
+    if u['role'] == 'employee' and u['empId'] == eid:
+        return
+    raise Fail(f"This action is not available for the role “{ROLE_NAME[u['role']]}” (NFR-04).", 403)
+
+
+@app.put('/api/employees/{eid}/photo')
+def set_photo(eid: int, b: PhotoIn, u=Depends(current_user)):
+    photo_owner_ok(u, eid)
+    head, _, body = b.data.partition(',')
+    mime = head[5:].split(';')[0] if head.startswith('data:') else ''
+    if mime not in PHOTO_TYPES or ';base64' not in head:
+        raise Fail('Choose a JPEG, PNG or WebP picture.')
+    try:
+        img = base64.b64decode(body, validate=True)
+    except (binascii.Error, ValueError):
+        raise Fail('The picture could not be read.')
+    if not img or len(img) > PHOTO_MAX:
+        raise Fail('The picture is too large (max. 300 KB after resizing).')
+    with store.connect() as c:
+        if not c.execute('SELECT 1 FROM Employee WHERE EmployeeID=%s', (eid,)).fetchone():
+            raise Fail('Employee not found.', 404)
+        c.execute("""INSERT INTO EmployeePhoto(EmployeeID, MimeType, Image) VALUES (%s,%s,%s)
+                     ON CONFLICT (EmployeeID) DO UPDATE SET MimeType=EXCLUDED.MimeType, Image=EXCLUDED.Image, UpdatedAt=now()""", (eid, mime, img))
+    return {'kind': 'ok', 'message': 'The photo is saved.'}
+
+
+@app.delete('/api/employees/{eid}/photo')
+def delete_photo(eid: int, u=Depends(current_user)):
+    photo_owner_ok(u, eid)
+    with store.connect() as c:
+        c.execute('DELETE FROM EmployeePhoto WHERE EmployeeID=%s', (eid,))
+    return {'kind': 'ok', 'message': 'The photo is removed.'}
+
+
+@app.get('/api/employees/{eid}/photo')
+def get_photo(eid: int, u=Depends(current_user)):
+    if u['role'] == 'employee' and u['empId'] != eid:      # BR-08: an employee sees only own data
+        raise Fail('Photo not found.', 404)
+    with store.connect() as c:
+        r = c.execute('SELECT MimeType, Image FROM EmployeePhoto WHERE EmployeeID=%s', (eid,)).fetchone()
+    if not r:
+        raise Fail('Photo not found.', 404)
+    return Response(content=bytes(r['image']), media_type=r['mimetype'], headers={'Cache-Control': 'private, max-age=86400'})
+
+
 # ---------------------------------------------------------------- admin (UC-09)
 class LimitIn(BaseModel):
     weeklyLimit: int
@@ -532,7 +599,7 @@ def change_role(uid: int, b: RoleChange, u=Depends(need('admin'))):
 
 # ---------------------------------------------------------------- Database page: the real tables (Section 8)
 TABLES = ['User', 'Employee', 'Leave', 'Skill', 'EmployeeSkill', 'Project', 'ProjectRole', 'RoleRequirement', 'Suggestion', 'Assignment']
-SUPPORT = ['Volunteer', 'Message', 'AIRequest', 'Setting']
+SUPPORT = ['Volunteer', 'Message', 'AIRequest', 'Setting', 'EmployeePhoto']
 
 
 @app.get('/api/database')
@@ -544,7 +611,13 @@ def database(u=Depends(need('manager', 'head', 'admin'))):
             cur = c.execute(f'SELECT * FROM {q} ORDER BY 1')
             cols = [d.name for d in cur.description]
             rows = cur.fetchall()
-            out[t] = {'columns': cols, 'rows': [[('••••' if k == 'passwordhash' else (r[k].isoformat() if hasattr(r[k], 'isoformat') else r[k])) for k in cols] for r in rows]}
+            def cellv(k, v):
+                if k == 'passwordhash':
+                    return '••••'
+                if isinstance(v, (bytes, bytearray, memoryview)):
+                    return f'[image, {len(bytes(v)):,} bytes]'
+                return v.isoformat() if hasattr(v, 'isoformat') else v
+            out[t] = {'columns': cols, 'rows': [[cellv(k, r[k]) for k in cols] for r in rows]}
         keys = c.execute('''SELECT tc.table_name, kcu.column_name, tc.constraint_type, ccu.table_name AS ref
             FROM information_schema.table_constraints tc
             JOIN information_schema.key_column_usage kcu ON tc.constraint_name=kcu.constraint_name AND tc.table_schema=kcu.table_schema
@@ -571,7 +644,7 @@ def database(u=Depends(need('manager', 'head', 'admin'))):
             m[k['column_name'] + '__ref'] = lower.get(k['ref'], k['ref'])
     import re
     schema = open(os.path.join(store.HERE, 'schema.sql')).read()
-    names = {m.lower(): m for m in re.findall(r'^\s+([A-Z][A-Za-z]+)\s+(?:INTEGER|VARCHAR|DATE|TEXT|BOOLEAN|TIMESTAMPTZ|SMALLINT)', schema, re.M)}
+    names = {m.lower(): m for m in re.findall(r'^\s+([A-Z][A-Za-z]+)\s+(?:INTEGER|VARCHAR|DATE|TEXT|BOOLEAN|TIMESTAMPTZ|SMALLINT|BYTEA)', schema, re.M)}
     return {'names': names, 'tables': out, 'core': TABLES, 'support': SUPPORT, 'keys': meta, 'checks': [{'table': lower.get(x['t'].strip('"').lower(), x['t']), 'rule': x['def']} for x in checks],
             'broken': broken, 'version': version, 'schema': schema}
 

@@ -1,10 +1,13 @@
-# SkillMatch v1.0 – AI-supported employee assignment
+# SkillMatch v1.1 – AI-supported employee assignment
 
 SkillMatch helps a project manager build a project team.
 
 1. **Rules first.** Our own code removes people who break the hard rules: the weekly hour limit (40 h, never above 45 – Labour Law 4857, Art. 63), leave, contract end and required certificates.
 2. **AI ranks.** The remaining people are sent to the Claude API **without names**. Each person gets a score (0–100) and a short reason. The answer is checked against the rules again.
 3. **The manager decides.** A change needs a written reason. Conflicts between two managers go to the department head.
+4. **The employee is told.** A selected employee gets a notification: a bell with the number of unread messages and a pop-up (FR-11).
+
+Version 1.1 (27.12.2026) adds the instructor's requests: notifications with read/unread state, and optional profile photos (the employee adds the own photo, HR can add any photo; photos are never sent to the AI).
 
 Systems Analysis and Design – individual project by Sefa Büyükyıldız (2204109046). All people in the data are fictional.
 
@@ -14,7 +17,7 @@ Systems Analysis and Design – individual project by Sefa Büyükyıldız (2204
 |---|---|
 | Front end | React 18 + TypeScript, built with Vite (`web/`) |
 | Back end | Python 3.12, FastAPI, Uvicorn (`api/`) |
-| Database | PostgreSQL 16 – 10 core tables (logical ER diagram, 3NF) + 4 support tables (`api/schema.sql`) |
+| Database | PostgreSQL 16 – 10 core tables (logical ER diagram, 3NF) + 5 support tables (`api/schema.sql`) |
 | AI | Anthropic Claude API (`claude-sonnet-5-5`), called only from the back end |
 | Login | bcrypt password hashes, JWT tokens, role-based access |
 | Hosting | Render (web service + PostgreSQL), see `render.yaml` |
@@ -51,7 +54,7 @@ Test accounts (test data only): `deniz.kaya`, `ali.erdem` (managers), `elif.sahi
 ## Tests
 
 ```bash
-cd api && DATABASE_URL=postgresql://localhost/skillmatch_test pytest -v tests/     # TC-01 to TC-20 (API + database)
+cd api && DATABASE_URL=postgresql://localhost/skillmatch_test pytest -v tests/     # TC-01 to TC-22 without TC-13, 17, 18 (API + database)
 cd web && node --experimental-strip-types --test tests/gaps.test.ts                 # TC-13 (front end)
 ```
 The test database is emptied and filled again by the tests. Never point the tests at the real database.

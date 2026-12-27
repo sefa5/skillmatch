@@ -111,7 +111,10 @@ def load_state(c):
     for e in c.execute('SELECT * FROM Employee').fetchall():
         S['employees'][e['employeeid']] = {'id': e['employeeid'], 'userId': e['userid'], 'name': e['name'], 'title': e['jobtitle'], 'seniority': e['seniority'],
             'baseHours': e['baseweeklyhours'], 'contractEnd': iso(e['contractenddate']), 'renewal': e['contractrenewal'], 'goals': e['careergoal'],
-            'updated': iso(e['updatedat']), 'skills': [], 'langs': [], 'certs': [], 'leave': []}
+            'updated': iso(e['updatedat']), 'skills': [], 'langs': [], 'certs': [], 'leave': [], 'photo': None}
+    for ph in c.execute('SELECT EmployeeID, UpdatedAt FROM EmployeePhoto').fetchall():   # only the version, not the image
+        if ph['employeeid'] in S['employees']:
+            S['employees'][ph['employeeid']]['photo'] = iso(ph['updatedat'])
     for r in c.execute('SELECT es.EmployeeID, s.SkillName, s.SkillType, es.Level, es.IsConfirmed FROM EmployeeSkill es JOIN Skill s USING (SkillID) ORDER BY s.SkillID').fetchall():
         e = S['employees'][r['employeeid']]
         if r['skilltype'] == 'Technical':
