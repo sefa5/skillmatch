@@ -160,7 +160,7 @@ export function ProjectPage({ r }: { r: string }) {
         <form id="approve" noValidate onSubmit={e => e.preventDefault()}>
           {p.roles.map((role: any, ri: number) => {
             const done = asg.find(a => a.ri === ri); const pend = cfs.find(c => c.ri === ri);
-            const rs = sg?.roles?.find((x: any) => x.ri === ri);
+            const rs = sg ? (sg.roles?.find((x: any) => x.ri === ri) || { ri, picks: [] }) : undefined;   // a role with nobody left has no saved rows
             const live = rs ? rs.picks.filter((k: any) => S.employees[k.eid] && !check(S, S.employees[k.eid], p, role).length && !asg.some(a => a.eid === k.eid)) : [];
             const gone = rs ? rs.picks.filter((k: any) => S.employees[k.eid] && check(S, S.employees[k.eid], p, role).length).length : 0;
             const s = sel[ri] || {}; const cur = s.val ?? live[0]?.eid;
